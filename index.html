@@ -122,28 +122,33 @@
             filter: brightness(1.13)
         }
 
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+            align-items: center;
+            gap: 48px;
+            padding: 70px 0
+        }
+
         header {
-            text-align: center;
-            padding: 95px 0 30px
+            text-align: left
         }
 
         .tag {
             display: inline-block;
-            padding: 7px 14px;
-            border: 1px solid #315d78;
-            border-radius: 30px;
+            padding: 5px 10px;
+            border-radius: 9px;
             background: #132a3b;
             color: #a7d5ff;
-            font-size: 12px;
-            font-weight: 650
+            font-size: 13px;
         }
 
         h1 {
             font-size: clamp(43px, 7vw, 68px);
             letter-spacing: -.065em;
             line-height: 1.07;
-            margin: 24px auto;
-            max-width: 900px
+            margin: 0 0 24px;
+            max-width: 600px
         }
 
         h1 em {
@@ -152,8 +157,8 @@
         }
 
         .lead {
-            max-width: 720px;
-            margin: 0 auto 27px;
+            max-width: 600px;
+            margin: 0 0 27px;
             color: #afbed0;
             font-size: 18px
         }
@@ -161,7 +166,7 @@
         .actions {
             display: flex;
             gap: 12px;
-            justify-content: center;
+            justify-content: flex-start;
             flex-wrap: wrap
         }
 
@@ -172,7 +177,8 @@
         }
 
         .hero-shot {
-            margin: 55px auto 35px;
+            min-width: 0;
+            margin: 0;
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0px 0px 8px 0px #a9a9a999;
@@ -300,14 +306,8 @@
             margin-right: 12px
         }
 
-        .install {
-            padding: 28px
-        }
-
         .tabs {
-            display: flex;
-            gap: 10px;
-            margin: 24px 0 0
+            display: none
         }
 
         .tabs button {
@@ -331,6 +331,44 @@
             border: 1px solid #dddddd;
             border-radius: 12px;
             overflow: hidden
+        }
+
+        .codebox-description {
+            color: var(--text)
+        }
+
+        .codebox-description:nth-child(even) {
+            text-align: right;
+        }
+
+        .codeblocks {
+            display: grid;
+            gap: 28px
+        }
+
+        .code-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 3em;
+        }
+
+        .code-row:nth-child(even) {
+            display: grid;
+            grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 32px
+        }
+
+        .codebox-description h3 {
+            margin: 0 0 8px;
+            font-size: 22px
+        }
+
+        .codebox-description p {
+            margin: 0;
+            color: var(--muted)
         }
 
         .codebar {
@@ -376,19 +414,20 @@
             padding: 16px 20px 18px 0;
             background: #fdfdfd;
             color: #111827;
-            font: 14px/25.5px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+            font: 13px/25.5px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
             tab-size: 2
         }
 
-        #composeCode {
+        #composeCode,
+        #collectorCode {
             display: block;
             min-width: max-content
         }
 
         .code-line {
             display: grid;
-            grid-template-columns: 58px 1fr;
-            min-height: 25.5px
+            grid-template-columns: 45px 1fr;
+            height: 18px;
         }
 
         .line-number {
@@ -421,6 +460,10 @@
             margin-top: 17px
         }
 
+        .disclaimer {
+            font-size: 13px;
+        }
+
         .end {
             text-align: center;
             padding: 65px 20px;
@@ -434,7 +477,8 @@
             padding: 30px 0;
             color: #8398ae;
             font-size: 13px;
-            display: flex;
+            grid-template-columns: 1fr 1fr;
+            display: grid;
             justify-content: space-between;
             gap: 20px
         }
@@ -444,8 +488,33 @@
                 display: none
             }
 
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 50px 0 35px
+            }
+
+            .code-row {
+                grid-template-columns: 1fr;
+                gap: 16px
+            }
+
             header {
-                padding-top: 65px
+                text-align: center
+            }
+
+            h1 {
+                margin-right: auto;
+                margin-left: auto
+            }
+
+            .lead {
+                margin-right: auto;
+                margin-left: auto
+            }
+
+            header .actions {
+                justify-content: center
             }
 
             .grid,
@@ -455,7 +524,7 @@
             }
 
             .hero-shot {
-                margin-top: 35px
+                margin-top: 0
             }
 
             .install {
@@ -500,59 +569,23 @@
     <div class="wrap">
         <nav>
             <a class="logo" href="#top">Infra<span>Watchtower</span></a>
-            <div class="links"><a href="#features">Features</a><a href="#architecture">Architektur</a><a
-                    href="#screenshots">Screenshots</a><a href="#install">Installation</a><a href="#install">Disclaimer
-                    & License</a></div><a><img
-                    src="https://ghcr-badge.elias.eu.org/shield/infrawatchtower/infrawatchtower-server/infrawatchtower-server"
-                    alt="GHCR Docker Pulls für InfraWatchtower Server" loading="lazy"></a><a class="pill"
-                href="https://github.com/infrawatchtower" target="_blank" rel="noopener">GitHub ↗</a>
+            <div class="links">
+                <a class="pill" href="https://github.com/infrawatchtower" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
-        <header id="top">
-            <h1>Keep your [<i>homelab</i>]<br><em>in sight.</em></h1>
-            <p class="lead">InfraWatchtower monitors Linux and Windows VMs, Synology NAS, Docker containers, and
-                CrowdSec firewalls—centrally, clearly, and without a complex monitoring stack.</p>
-            <div class="actions"><a class="btn" href="#install">Get started →</a><a class="btn outline"
-                    href="#screenshots">View dashboard</a></div>
-            <div class="micro">SFTP-Transfer · SQLite-Database · Static HTML/JavaScript-Dashboard</div>
-        </header>
-        <div class="hero-shot"><img src="images/dashboard.png"
-                alt="InfraWatchtower Dashboard mit Geräten, CPU, RAM, Speicher und Docker-Status"></div>
-        <section id="features">
-            <h2 class="center">Everything you need to stay informed.</h2>
-            <p class="sub center">From individual VMs to NAS systems and firewalls.</p>
-            <div class="grid">
-                <div class="card">
-                    <div class="icon">▣</div>
-                    <h3>Linux & Windows</h3>
-                    <p>Monitor CPU, memory, disk, and network counters for your virtual machines.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">▤</div>
-                    <h3>Synology NAS</h3>
-                    <p>Monitor NAS systems alongside your servers in a single, unified overview.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">⬡</div>
-                    <h3>Docker visibility</h3>
-                    <p>Include optional container information and runtime status in device monitoring.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">◇</div>
-                    <h3>CrowdSec insights</h3>
-                    <p>Capture decisions, alerts, and bouncer activity via a separate collector.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">⇄</div>
-                    <h3>SFTP data transfer</h3>
-                    <p>JSON metrics are transferred via SFTP and imported centrally.</p>
-                </div>
-                <div class="card">
-                    <div class="icon">▥</div>
-                    <h3>Lightweight dashboard</h3>
-                    <p>SQLite as a central database and a lightweight HTML/JavaScript frontend.</p>
-                </div>
+        <div class="hero">
+            <header id="top">
+                <h1>Keep your [<i>homelab</i>]<br><em>in sight.</em></h1>
+                <p class="lead">InfraWatchtower monitors Linux and Windows VMs, Synology NAS, Docker containers, and
+                    CrowdSec firewalls—centrally, clearly, and without a complex monitoring stack.</p><img
+                    src="https://ghcr-badge.elias.eu.org/shield/infrawatchtower/infrawatchtower-server/infrawatchtower-server"
+                    alt="GHCR Docker Pulls für InfraWatchtower Server" loading="lazy">
+                <div class="actions"><a class="btn" href="#install">Install →</a></div>
+            </header>
+            <div class="hero-shot">
+                <img src="images/dashboard.png"
+                    alt="InfraWatchtower Dashboard mit Geräten, CPU, RAM, Speicher und Docker-Status">
             </div>
-        </section>
+        </div>
         <section id="architecture">
             <h2 class="center">Simple by design.</h2>
             <p class="sub center">A clear data flow from your devices to the dashboard.</p>
@@ -576,10 +609,68 @@
                 </div>
             </div>
         </section>
+        <section id="install">
+            <h2 class="center">Running InfraWatchtower.</h2>
+            <p class="sub center">Start the server and collector as Docker Compose stacks.</p>
+            <div class="install">
+                <div class="tabs" role="tablist" aria-label="Compose-Auswahl"><button type="button" id="serverTab"
+                        role="tab" aria-selected="true" aria-controls="composeCode">Server + Importer</button><button
+                        type="button" id="collectorTab" role="tab" aria-selected="false"
+                        aria-controls="composeCode">Collector</button></div>
+                <div class="codeblocks">
+                    <div class="code-row">
+                        <div class="codebox-description">
+                            <div class="tag">Docker</div>
+                            <h2>Server</h2>
+                            <p>Starts the InfraWatchtower dashboard and imports monitoring data from your collectors.
+                            </p>
+                            <p>&nbsp;</p>
+                            <p>
+                                <a class="btn" id="downloadCompose" href="compose-server.yaml" download>Download
+                                    compose</a>
+                            </p>
+                        </div>
+                        <div class="codebox">
+                            <div class="codebar"><span id="filename">compose-server.yaml</span><button type="button"
+                                    class="copy" id="copyBtn" aria-label="Server-Compose kopieren"
+                                    title="Server-Compose kopieren"><svg viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="8" y="8" width="11" height="11" rx="1"></rect>
+                                        <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+                                    </svg></button></div>
+                            <pre><code id="composeCode"></code></pre>
+                        </div>
+                    </div>
+                    <div class="code-row">
+                        <div class="codebox">
+                            <div class="codebar"><span>compose-collector.yaml</span><button type="button" class="copy"
+                                    id="collectorCopyBtn" aria-label="Collector-Compose kopieren"
+                                    title="Collector-Compose kopieren"><svg viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="8" y="8" width="11" height="11" rx="1"></rect>
+                                        <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+                                    </svg></button></div>
+                            <pre><code id="collectorCode"></code></pre>
+                        </div>
+                        <div class="codebox-description">
+                            <div class="tag">Docker</div>
+                            <h2>Collector</h2>
+                            <p>Collects host and Docker metrics and sends them to the SFTP server. Set the host ID,
+                                hostname, and SFTP connection for this machine.</p>
+                            <p>&nbsp;</p>
+                            <p>
+                                <a class="btn" href="compose-collector.yaml" download>Download compose</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         <section id="screenshots">
             <div class="showcase">
                 <div>
-                    <div class="tag">FIREWALL MONITORING</div>
                     <h2 style="margin-top:20px">Security at a glance.</h2>
                     <p>A dedicated CrowdSec view provides a compact overview of firewall hosts, active decisions,
                         alerts, and registered bouncers.</p>
@@ -591,52 +682,26 @@
                 </div><img src="images/firewall.png" alt="InfraWatchtower CrowdSec Firewall Dashboard">
             </div>
         </section>
-        <section id="install">
-            <h2 class="center">Deploy InfraWatchtower.</h2>
-            <p class="sub center">Start the server and collector as Docker Compose stacks.</p>
-            <div class="install">
-                <div class="tabs" role="tablist" aria-label="Compose-Auswahl"><button type="button" id="serverTab"
-                        role="tab" aria-selected="true" aria-controls="composeCode">Server + Importer</button><button
-                        type="button" id="collectorTab" role="tab" aria-selected="false"
-                        aria-controls="composeCode">Collector</button></div>
-                <div class="codebox">
-                    <div class="codebar"><span id="filename">compose.yaml</span><button type="button"
-                            class="copy" id="copyBtn" aria-label="Code kopieren" title="Code kopieren"><svg viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round" aria-hidden="true">
-                                <rect x="8" y="8" width="11" height="11" rx="1"></rect>
-                                <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
-                            </svg></button></div>
-                    <pre><code id="composeCode"></code></pre>
-                </div>
-                <p class="note">Before starting, configure SFTP_HOST, SFTP_USERNAME, and SFTP_PASSWORD. For the
-                    collector, also set HOST_ID and HOST_HOSTNAME. CrowdSec and Docker mounts must correspond to the
-                    host environment. Do not commit any access credentials to a public repository.</p>
-                <div class="actions" style="justify-content:flex-start"><a class="btn outline" id="downloadCompose"
-                        href="compose-server.yaml" download>Download Compose ↓</a></div>
-            </div>
-        </section>
-        <section id="disclaimer">
-            <h2 class="center">Disclaimer & License</h2>
-            <div class="disclaimer">
-                <p>This software is provided "AS IS", without warranty of any kind, express or implied, including but
-                    not
-                    limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement.
+        <footer>
+            <span>© InfraWatchtower<br>
+                <p><b>Disclaimer</b></p><p>This software is provided "AS IS", without warranty of any kind, express or implied, including but
+                    not limited to the warranties of merchantability, fitness for a particular purpose, and
+                    noninfringement. The authors and copyright holders shall not be held liable for any claim, damages,
+                    or other liability
+                    arising from the use of, inability to use, modification, or distribution of this software. This
+                    software is provided for general use. Users are solely responsible for ensuring that their use
+                    of the software complies with all applicable laws, regulations, and third-party terms of service.
+                    The authors make no guarantees regarding the accuracy, reliability, security, availability, or
+                    suitability of the software for any particular purpose. By using this software, you acknowledge and
+                    agree that you do so entirely at your own risk. This software is licensed under the MIT License. See
+                    the <a style="text-decoration: underline;" href="/LICENSE">LICENSE</a> file for the full license
+                    terms.</p>
+            </span>
+            <span>InfraWatchtower is an open-source project.<br>
+                <p><b>Contact</b></p><p>If you have questions open an issue:<br><a
+                        href="https://github.com/infrawatchtower/infrawatchtower-server/issues">https://github.com/infrawatchtower/infrawatchtower-server/issues</a>
                 </p>
-                <p>The authors and copyright holders shall not be held liable for any claim, damages, or other liability
-                    arising from the use of, inability to use, modification, or distribution of this software.</p>
-                <p>This software is provided for general use. Users are solely responsible for ensuring that their use
-                    of
-                    the software complies with all applicable laws, regulations, and third-party terms of service.</p>
-                <p>The authors make no guarantees regarding the accuracy, reliability, security, availability, or
-                    suitability of the software for any particular purpose.</p>
-                <p>By using this software, you acknowledge and agree that you do so entirely at your own risk.</p>
-                <p>This software is licensed under the MIT License. See the <a style="text-decoration: underline;"
-                        href="/LICENSE">LICENSE</a> file for the full license terms.</p>
-            </div>
-        </section>
-        <footer><span>© InfraWatchtower </span><span>Self-hosted monitoring · Linux · Windows · Synology ·
-                Docker · CrowdSec</span>
+            </span>
         </footer>
     </div>
     <script>
@@ -645,7 +710,9 @@
     <script>
         (function () {
             const code = document.getElementById('composeCode');
+            const collectorCode = document.getElementById('collectorCode');
             const copy = document.getElementById('copyBtn');
+            const collectorCopy = document.getElementById('collectorCopyBtn');
             const serverTab = document.getElementById('serverTab');
             const collectorTab = document.getElementById('collectorTab');
             const file = document.getElementById('filename');
@@ -673,18 +740,18 @@
                 return '<span class="yaml-value">' + escaped + '</span>';
             }
 
-            function renderSnippet(source) {
-                code.dataset.original = source;
+            function renderSnippet(target, source) {
+                target.dataset.original = source;
                 const lines = source.replace(/\n$/, '').split('\n');
-                code.innerHTML = lines.map((line, index) =>
+                target.innerHTML = lines.map((line, index) =>
                     '<span class="code-line"><span class="line-number">' + (index + 1) +
                     '</span><span class="line-source">' + renderLine(line) + '</span></span>'
                 ).join('');
             }
 
             function showTab(which) {
-                renderSnippet(snippets[which]);
-                file.textContent = 'compose.yaml';
+                renderSnippet(code, snippets[which]);
+                file.textContent = 'compose-' + which + '.yaml';
                 download.href = 'compose-' + which + '.yaml';
                 serverTab.setAttribute('aria-selected', String(which === 'server'));
                 collectorTab.setAttribute('aria-selected', String(which === 'collector'));
@@ -700,24 +767,29 @@
                 showTab('collector');
             }, true);
 
-            copy.addEventListener('click', function (event) {
-                event.stopImmediatePropagation();
-                navigator.clipboard.writeText(code.dataset.original).then(function () {
-                    copy.style.color = '#16a34a';
-                    copy.title = 'Copied';
-                    copy.setAttribute('aria-label', 'Kopiert');
-                    window.setTimeout(() => {
-                        copy.style.color = '';
-                        copy.title = 'Copy Code';
-                        copy.setAttribute('aria-label', 'Copy Code');
-                    }, 1400);
-                }).catch(function () {
-                    copy.title = 'Mark text and copy';
-                    copy.setAttribute('aria-label', 'Mark text and copy');
-                });
-            }, true);
+            function attachCopy(button, target) {
+                button.addEventListener('click', function (event) {
+                    event.stopImmediatePropagation();
+                    navigator.clipboard.writeText(target.dataset.original).then(function () {
+                        button.style.color = '#16a34a';
+                        button.title = 'Kopiert';
+                        button.setAttribute('aria-label', 'Kopiert');
+                        window.setTimeout(() => {
+                            button.style.color = '';
+                            button.title = 'Code kopieren';
+                            button.setAttribute('aria-label', 'Code kopieren');
+                        }, 1400);
+                    }).catch(function () {
+                        button.title = 'Text markieren und kopieren';
+                        button.setAttribute('aria-label', 'Text markieren und kopieren');
+                    });
+                }, true);
+            }
 
-            renderSnippet(snippets.server);
+            attachCopy(copy, code);
+            attachCopy(collectorCopy, collectorCode);
+            renderSnippet(code, snippets.server);
+            renderSnippet(collectorCode, snippets.collector);
         })();
     </script>
 </body>
