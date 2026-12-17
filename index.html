@@ -9,14 +9,14 @@
     <title>InfraWatchtower — Infrastructure monitoring, simplified.</title>
     <style>
         :root {
-            color-scheme: dark;
-            --bg: #090d14;
+            color-scheme: light;
+            --bg: #fff;
             --panel: #111923;
             --line: #273342;
-            --text: #f4f8ff;
-            --muted: #99aabe;
+            --text: #09090b;
+            --muted: #3b3b3b;
             --blue: #74aaff;
-            --green: #69d9ac
+            --green: #69d9ac;
         }
 
         * {
@@ -38,11 +38,11 @@
             content: "";
             position: absolute;
             z-index: -1;
-            top: 0;
+            top: 94px;
             left: 0;
             right: 0;
-            height: 850px;
-            background: radial-gradient(ellipse at 50% 0%, #17334d 0%, transparent 68%)
+            height: 260px;
+            background: radial-gradient(ellipse at 50% 0%, #74aaff 0%, transparent 45%);
         }
 
         a {
@@ -66,7 +66,6 @@
             justify-content: space-between;
             align-items: center;
             padding: 24px 0;
-            border-bottom: 1px solid var(--line)
         }
 
         .logo {
@@ -176,7 +175,7 @@
             margin: 55px auto 35px;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 35px 100px #0009
+            box-shadow: 0px 0px 8px 0px #a9a9a999;
         }
 
         .hero-shot img {
@@ -213,9 +212,9 @@
 
         .card {
             padding: 26px;
-            background: linear-gradient(150deg, #16212e, #101821);
-            border: 1px solid var(--line);
-            border-radius: 14px
+            background: #fbfbfb;
+            border: 1px solid #dddddd;
+            border-radius: 14px;
         }
 
         .icon {
@@ -242,9 +241,9 @@
 
         .step {
             padding: 22px;
-            border: 1px solid var(--line);
             border-radius: 12px;
-            background: #111a25
+            background: #fbfbfb;
+            border: 1px solid #dddddd;
         }
 
         .step b {
@@ -288,7 +287,7 @@
         .check {
             padding: 0;
             list-style: none;
-            color: #c4d3e4
+            color: #575f67;
         }
 
         .check li {
@@ -302,9 +301,6 @@
         }
 
         .install {
-            background: #101822;
-            border: 1px solid var(--line);
-            border-radius: 16px;
             padding: 28px
         }
 
@@ -315,25 +311,25 @@
         }
 
         .tabs button {
+            border: 1px solid #405064;
+            border-radius: 9px;
+            padding: 10px 18px;
+            margin-bottom: 12px;
             background: #182332;
-            color: #aabbd0;
-            border: 1px solid #344356;
-            border-bottom: 0px;
-            border-radius: 8px 8px 0 0;
-            padding: 10px 18px
+            color: #e7f0fc;
         }
 
         .tabs button[aria-selected=true] {
-            background: #253f5e;
-            color: white;
-            border-color: #5e91c9
+            border: 0;
+            background: #80b3ff;
+            color: #071323;
         }
 
         .codebox {
             position: relative;
-            background: #080f18;
-            border: 1px solid #344356;
-            border-radius: 0 12px 12px 12px;
+            background: #fbfbfb;
+            border: 1px solid #dddddd;
+            border-radius: 12px;
             overflow: hidden
         }
 
@@ -341,32 +337,86 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 11px 16px;
-            border-bottom: 1px solid #263344;
-            color: #93a7be;
-            font-size: 13px
+            gap: 12px;
+            border-bottom: 1px solid #dddddd;
+            min-height: 49px;
+            padding: 0 16px;
+            color: #c96a18;
+            font-size: 14px
         }
 
         .copy {
-            border: 1px solid #4b617a;
-            border-radius: 7px;
-            background: #1d2b3c;
-            color: white;
-            padding: 6px 11px
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: #8b94a0;
+            padding: 5px
+        }
+
+        .copy:hover {
+            background: #eef1f4;
+            color: #505861
+        }
+
+        .copy svg {
+            width: 18px;
+            height: 18px;
+            display: block
         }
 
         pre {
             overflow: auto;
             max-height: 440px;
             margin: 0;
-            padding: 20px;
-            color: #c1e0fa;
-            font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+            padding: 16px 20px 18px 0;
+            background: #fdfdfd;
+            color: #111827;
+            font: 14px/25.5px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
             tab-size: 2
         }
 
+        #composeCode {
+            display: block;
+            min-width: max-content
+        }
+
+        .code-line {
+            display: grid;
+            grid-template-columns: 58px 1fr;
+            min-height: 25.5px
+        }
+
+        .line-number {
+            padding-right: 12px;
+            text-align: right;
+            color: #4b5563;
+            user-select: none
+        }
+
+        .line-source {
+            color: #005cc5;
+            white-space: pre
+        }
+
+        .yaml-key {
+            color: #0b3c8c
+        }
+
+        .yaml-value {
+            color: #005cc5
+        }
+
+        .yaml-comment {
+            color: #6b7280
+        }
+
         .note {
-            color: #9fb0c4;
+            color: var(--muted);
             font-size: 13px;
             margin-top: 17px
         }
@@ -451,7 +501,8 @@
         <nav>
             <a class="logo" href="#top">Infra<span>Watchtower</span></a>
             <div class="links"><a href="#features">Features</a><a href="#architecture">Architektur</a><a
-                    href="#screenshots">Screenshots</a><a href="#install">Installation</a><a href="#install">Disclaimer & License</a></div><a><img
+                    href="#screenshots">Screenshots</a><a href="#install">Installation</a><a href="#install">Disclaimer
+                    & License</a></div><a><img
                     src="https://ghcr-badge.elias.eu.org/shield/infrawatchtower/infrawatchtower-server/infrawatchtower-server"
                     alt="GHCR Docker Pulls für InfraWatchtower Server" loading="lazy"></a><a class="pill"
                 href="https://github.com/infrawatchtower" target="_blank" rel="noopener">GitHub ↗</a>
@@ -549,8 +600,13 @@
                         type="button" id="collectorTab" role="tab" aria-selected="false"
                         aria-controls="composeCode">Collector</button></div>
                 <div class="codebox">
-                    <div class="codebar"><span id="filename">compose-server.yaml</span><button type="button"
-                            class="copy" id="copyBtn">Kopieren</button></div>
+                    <div class="codebar"><span id="filename">compose.yaml</span><button type="button"
+                            class="copy" id="copyBtn" aria-label="Code kopieren" title="Code kopieren"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <rect x="8" y="8" width="11" height="11" rx="1"></rect>
+                                <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+                            </svg></button></div>
                     <pre><code id="composeCode"></code></pre>
                 </div>
                 <p class="note">Before starting, configure SFTP_HOST, SFTP_USERNAME, and SFTP_PASSWORD. For the
@@ -563,16 +619,20 @@
         <section id="disclaimer">
             <h2 class="center">Disclaimer & License</h2>
             <div class="disclaimer">
-                <p>This software is provided "AS IS", without warranty of any kind, express or implied, including but not
-                limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement.</p>
+                <p>This software is provided "AS IS", without warranty of any kind, express or implied, including but
+                    not
+                    limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement.
+                </p>
                 <p>The authors and copyright holders shall not be held liable for any claim, damages, or other liability
-                arising from the use of, inability to use, modification, or distribution of this software.</p>
-                <p>This software is provided for general use. Users are solely responsible for ensuring that their use of
-                the software complies with all applicable laws, regulations, and third-party terms of service.</p>
+                    arising from the use of, inability to use, modification, or distribution of this software.</p>
+                <p>This software is provided for general use. Users are solely responsible for ensuring that their use
+                    of
+                    the software complies with all applicable laws, regulations, and third-party terms of service.</p>
                 <p>The authors make no guarantees regarding the accuracy, reliability, security, availability, or
-                suitability of the software for any particular purpose.</p>
+                    suitability of the software for any particular purpose.</p>
                 <p>By using this software, you acknowledge and agree that you do so entirely at your own risk.</p>
-                <p>This software is licensed under the MIT License. See the <a style="text-decoration: underline;" href="/LICENSE">LICENSE</a> file for the full license terms.</p>
+                <p>This software is licensed under the MIT License. See the <a style="text-decoration: underline;"
+                        href="/LICENSE">LICENSE</a> file for the full license terms.</p>
             </div>
         </section>
         <footer><span>© InfraWatchtower </span><span>Self-hosted monitoring · Linux · Windows · Synology ·
@@ -581,6 +641,84 @@
     </div>
     <script>
         const snippets = { server: "services:\n  infrawatchtower-web:\n    image: ghcr.io/infrawatchtower/infrawatchtower-server:latest\n    container_name: infrawatchtower-web\n    restart: unless-stopped\n    ports:\n      - \"8080:80\"\n    environment:\n      MONITOR_DB: /var/lib/infrawatchtower/monitor.db\n    volumes:\n      - infrawatchtower-data:/var/lib/infrawatchtower\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"--fail\", \"--silent\", \"http://127.0.0.1/api.php?endpoint=health\"]\n      interval: 30s\n      timeout: 5s\n      start_period: 10s\n      retries: 3\n\n  infrawatchtower-importer:\n    image: ghcr.io/infrawatchtower/infrawatchtower-server:latest\n    container_name: infrawatchtower-importer\n    restart: unless-stopped\n    entrypoint: [\"/usr/local/bin/import-loop\"]\n    user: www-data\n    environment:\n      MONITOR_DB: /var/lib/infrawatchtower/monitor.db\n      SFTP_HOST: \"\" # SFTP hostname or IP address\n      SFTP_PORT: 22\n      SFTP_USERNAME: \"\" # SFTP username\n      SFTP_PASSWORD: \"\" # SFTP password\n      SFTP_REMOTE_DIR: /monitor\n      IMPORT_INTERVAL_SECONDS: 3600\n    volumes:\n      - infrawatchtower-data:/var/lib/infrawatchtower\n    depends_on:\n      infrawatchtower-web:\n        condition: service_healthy\n\nvolumes:\n  infrawatchtower-data:\n", collector: "services:\n  infrawatchtower-collector:\n    image: ghcr.io/infrawatchtower/infrawatchtower-collector:latest\n    pull_policy: always\n    container_name: infrawatchtower-collector\n    init: true\n    restart: unless-stopped\n    user: root\n    network_mode: host\n    read_only: true\n    cap_drop:\n      - ALL\n    security_opt:\n      - no-new-privileges:true\n    tmpfs:\n      - /tmp:rw,noexec,nosuid,size=16m\n    volumes:\n      - type: bind\n        source: /\n        target: /host\n        read_only: true\n        bind:\n          propagation: rslave\n      - type: bind\n        source: /host/var/lib/crowdsec/data/\n        target: /host/var/lib/crowdsec/data/\n        read_only: false\n        bind:\n          propagation: rslave\n      - type: bind\n        source: /proc\n        target: /host-proc\n        read_only: true\n      - type: bind\n        source: /var/run/docker.sock\n        target: /var/run/docker.sock\n        read_only: true\n        bind:\n          propagation: rprivate\n    environment:\n      SFTP_HOST: \"\" # SFTP hostname or IP address\n      SFTP_PORT: 22\n      SFTP_USERNAME: \"\" # SFTP username\n      SFTP_PASSWORD: \"\" # SFTP password\n      SFTP_REMOTE_DIR: /monitor\n      HOST_ID: \"\" # Host ID\n      HOST_HOSTNAME: \"\" # Hostname\n      INTERVAL_SECONDS: 3600\n      DOCKER_SOCKET: /var/run/docker.sock\n" }; const code = document.getElementById('composeCode'), file = document.getElementById('filename'), download = document.getElementById('downloadCompose'), copy = document.getElementById('copyBtn'); let active = 'server'; function show(which) { active = which; code.textContent = snippets[which]; file.textContent = 'compose-' + which + '.yaml'; download.href = 'compose-' + which + '.yaml'; document.getElementById('serverTab').setAttribute('aria-selected', String(which === 'server')); document.getElementById('collectorTab').setAttribute('aria-selected', String(which === 'collector')); copy.textContent = 'Kopieren' } document.getElementById('serverTab').addEventListener('click', () => show('server')); document.getElementById('collectorTab').addEventListener('click', () => show('collector')); copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(snippets[active]); copy.textContent = 'Kopiert ✓' } catch (e) { copy.textContent = 'Text markieren & kopieren' } }); show('server');
+    </script>
+    <script>
+        (function () {
+            const code = document.getElementById('composeCode');
+            const copy = document.getElementById('copyBtn');
+            const serverTab = document.getElementById('serverTab');
+            const collectorTab = document.getElementById('collectorTab');
+            const file = document.getElementById('filename');
+            const download = document.getElementById('downloadCompose');
+            copy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>';
+
+            function escapeHtml(value) {
+                return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function renderLine(source) {
+                if (!source) return '&nbsp;';
+                const escaped = escapeHtml(source);
+                const commentIndex = escaped.indexOf('#');
+                if (commentIndex >= 0) {
+                    return escaped.slice(0, commentIndex) +
+                        '<span class="yaml-comment">' + escaped.slice(commentIndex) + '</span>';
+                }
+                const keyMatch = escaped.match(/^(\s*)(-?\s*)([A-Za-z0-9_.-]+)(:\s*)(.*)$/);
+                if (keyMatch) {
+                    return keyMatch[1] + keyMatch[2] +
+                        '<span class="yaml-key">' + keyMatch[3] + '</span>' +
+                        '<span class="yaml-value">' + keyMatch[4] + keyMatch[5] + '</span>';
+                }
+                return '<span class="yaml-value">' + escaped + '</span>';
+            }
+
+            function renderSnippet(source) {
+                code.dataset.original = source;
+                const lines = source.replace(/\n$/, '').split('\n');
+                code.innerHTML = lines.map((line, index) =>
+                    '<span class="code-line"><span class="line-number">' + (index + 1) +
+                    '</span><span class="line-source">' + renderLine(line) + '</span></span>'
+                ).join('');
+            }
+
+            function showTab(which) {
+                renderSnippet(snippets[which]);
+                file.textContent = 'compose.yaml';
+                download.href = 'compose-' + which + '.yaml';
+                serverTab.setAttribute('aria-selected', String(which === 'server'));
+                collectorTab.setAttribute('aria-selected', String(which === 'collector'));
+            }
+
+            serverTab.addEventListener('click', function (event) {
+                event.stopImmediatePropagation();
+                showTab('server');
+            }, true);
+
+            collectorTab.addEventListener('click', function (event) {
+                event.stopImmediatePropagation();
+                showTab('collector');
+            }, true);
+
+            copy.addEventListener('click', function (event) {
+                event.stopImmediatePropagation();
+                navigator.clipboard.writeText(code.dataset.original).then(function () {
+                    copy.style.color = '#16a34a';
+                    copy.title = 'Copied';
+                    copy.setAttribute('aria-label', 'Kopiert');
+                    window.setTimeout(() => {
+                        copy.style.color = '';
+                        copy.title = 'Copy Code';
+                        copy.setAttribute('aria-label', 'Copy Code');
+                    }, 1400);
+                }).catch(function () {
+                    copy.title = 'Mark text and copy';
+                    copy.setAttribute('aria-label', 'Mark text and copy');
+                });
+            }, true);
+
+            renderSnippet(snippets.server);
+        })();
     </script>
 </body>
 
