@@ -1,0 +1,49 @@
+services:
+  infrawatchtower-collector:
+    image: ghcr.io/infrawatchtower/infrawatchtower-collector:latest
+    pull_policy: always
+    container_name: infrawatchtower-collector
+    init: true
+    restart: unless-stopped
+    user: root
+    network_mode: host
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    volumes:
+      - type: bind
+        source: /
+        target: /host
+        read_only: true
+        bind:
+          propagation: rslave
+      - type: bind
+        source: /host/var/lib/crowdsec/data/
+        target: /host/var/lib/crowdsec/data/
+        read_only: false
+        bind:
+          propagation: rslave
+      - type: bind
+        source: /proc
+        target: /host-proc
+        read_only: true
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          propagation: rprivate
+    environment:
+      SFTP_HOST: "" # SFTP hostname or IP address
+      SFTP_PORT: 22
+      SFTP_USERNAME: "" # SFTP username
+      SFTP_PASSWORD: "" # SFTP password
+      SFTP_REMOTE_DIR: /monitor
+      HOST_ID: "" # Host ID
+      HOST_HOSTNAME: "" # Hostname
+      INTERVAL_SECONDS: 3600
+      DOCKER_SOCKET: /var/run/docker.sock
