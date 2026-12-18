@@ -68,10 +68,46 @@
             padding: 24px 0;
         }
 
+        .brand-mark {
+            width: 23px;
+            height: 23px;
+            display: flex;
+            gap: 2px;
+            align-items: end;
+            padding: 3px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        .brand-mark i {
+            width: 4px;
+            background: #61a5ff;
+            border-radius: 2px 2px 1px 1px;
+        }
+
+        .brand-mark i:nth-child(1) {
+            height: 8px;
+            opacity: .7;
+        }
+
+        .brand-mark i:nth-child(2) {
+            height: 13px;
+        }
+
+        .brand-mark i:nth-child(3) {
+            height: 17px;
+            opacity: .85;
+        }
+
         .logo {
             font-size: 23px;
             font-weight: 750;
-            letter-spacing: -1px
+            letter-spacing: -1px;
+            grid-template-columns: 1fr;
+            display: inline-flex;
+            align-content: center;
+            margin-top: 0px;
         }
 
         .logo span {
@@ -633,7 +669,8 @@
 <body>
     <div class="wrap">
         <nav>
-            <a class="logo" href="#top">Infra<span>Watchtower</span></a>
+            <a class="logo" href="#top"><span class="brand-mark"
+                    aria-hidden="true"><i></i><i></i><i></i></span>Infra<span>Watchtower</span></a>
             <div class="links">
                 <a class="pill" href="https://github.com/infrawatchtower" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
@@ -867,8 +904,7 @@
     <dialog class="image-modal" id="dashboardModal" aria-label="Vergrößerte Dashboard-Vorschau">
         <button class="image-modal-close" id="dashboardModalClose" type="button"
             aria-label="Vergrößerte Vorschau schließen">&times;</button>
-        <img id="dashboardModalImage" src="images/dashboard.png"
-            alt="Vergrößerte Dashboard-Vorschau">
+        <img id="dashboardModalImage" src="images/dashboard.png" alt="Vergrößerte Dashboard-Vorschau">
     </dialog>
     <script>
         (function () {
