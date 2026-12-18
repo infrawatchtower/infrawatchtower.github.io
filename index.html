@@ -179,6 +179,11 @@
         .hero-shot {
             min-width: 0;
             margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+            text-align: left;
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0px 0px 8px 0px #a9a9a999;
@@ -188,6 +193,63 @@
             display: block;
             width: 100%;
             height: auto
+        }
+
+        .image-modal {
+            width: 100vw;
+            max-width: none;
+            height: 100vh;
+            max-height: none;
+            margin: 0;
+            padding: 24px;
+            border: 0;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .image-modal::backdrop {
+            background: rgba(3, 8, 16, 0.92);
+            backdrop-filter: blur(4px);
+        }
+
+        .image-modal[open] {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-modal img {
+            display: block;
+            max-width: min(1400px, calc(100vw - 48px));
+            max-height: calc(100vh - 48px);
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-modal-close {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            background: rgba(9, 9, 11, 0.85);
+            color: #fff;
+            font-size: 30px;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+            z-index: 1;
+            padding: 0px 0px 5px 0px;
+        }
+
+        .image-modal-close:hover,
+        .image-modal-close:focus-visible {
+            background: #fff;
+            color: #09090b;
         }
 
         section {
@@ -286,6 +348,15 @@
             border-radius: 12px;
         }
 
+        .showcase-preview {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+        }
+
         .showcase p {
             color: var(--muted)
         }
@@ -352,13 +423,6 @@
             align-items: center;
             gap: 32px;
             margin-bottom: 3em;
-        }
-
-        .code-row:nth-child(even) {
-            display: grid;
-            grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
-            align-items: center;
-            gap: 32px
         }
 
         .codebox-description h3 {
@@ -536,7 +600,8 @@
             }
 
             footer {
-                flex-wrap: wrap
+                flex-wrap: wrap;
+                grid-template-columns: 1fr;
             }
         }
 
@@ -581,10 +646,11 @@
                     alt="GHCR Docker Pulls für InfraWatchtower Server" loading="lazy">
                 <div class="actions"><a class="btn" href="#install">Install →</a></div>
             </header>
-            <div class="hero-shot">
+            <button class="hero-shot" type="button" data-image-preview
+                aria-label="Dashboard-Bild in vergroesserter Vorschau anzeigen">
                 <img src="images/dashboard.png"
                     alt="InfraWatchtower Dashboard mit Geräten, CPU, RAM, Speicher und Docker-Status">
-            </div>
+            </button>
         </div>
         <section id="architecture">
             <h2 class="center">Simple by design.</h2>
@@ -643,6 +709,16 @@
                         </div>
                     </div>
                     <div class="code-row">
+                        <div class="codebox-description">
+                            <div class="tag">Docker</div>
+                            <h2>Collector</h2>
+                            <p>Collects host and Docker metrics and sends them to the SFTP server. Set the host ID,
+                                hostname, and SFTP connection for this machine.</p>
+                            <p>&nbsp;</p>
+                            <p>
+                                <a class="btn" href="compose-collector.yaml" download>Download compose</a>
+                            </p>
+                        </div>
                         <div class="codebox">
                             <div class="codebar"><span>compose-collector.yaml</span><button type="button" class="copy"
                                     id="collectorCopyBtn" aria-label="Collector-Compose kopieren"
@@ -653,16 +729,6 @@
                                         <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
                                     </svg></button></div>
                             <pre><code id="collectorCode"></code></pre>
-                        </div>
-                        <div class="codebox-description">
-                            <div class="tag">Docker</div>
-                            <h2>Collector</h2>
-                            <p>Collects host and Docker metrics and sends them to the SFTP server. Set the host ID,
-                                hostname, and SFTP connection for this machine.</p>
-                            <p>&nbsp;</p>
-                            <p>
-                                <a class="btn" href="compose-collector.yaml" download>Download compose</a>
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -679,12 +745,17 @@
                         <li>Host and bouncer status</li>
                         <li>Last reported metric values</li>
                     </ul>
-                </div><img src="images/firewall.png" alt="InfraWatchtower CrowdSec Firewall Dashboard">
+                </div>
+                <button class="showcase-preview" type="button" data-image-preview
+                    aria-label="Firewall-Dashboard in vergrößerter Vorschau anzeigen">
+                    <img src="images/firewall.png" alt="InfraWatchtower CrowdSec Firewall Dashboard">
+                </button>
             </div>
         </section>
         <footer>
             <span>© InfraWatchtower<br>
-                <p><b>Disclaimer</b></p><p>This software is provided "AS IS", without warranty of any kind, express or implied, including but
+                <p><b>Disclaimer</b></p>
+                <p>This software is provided "AS IS", without warranty of any kind, express or implied, including but
                     not limited to the warranties of merchantability, fitness for a particular purpose, and
                     noninfringement. The authors and copyright holders shall not be held liable for any claim, damages,
                     or other liability
@@ -698,7 +769,8 @@
                     terms.</p>
             </span>
             <span>InfraWatchtower is an open-source project.<br>
-                <p><b>Contact</b></p><p>If you have questions open an issue:<br><a
+                <p><b>Contact</b></p>
+                <p>If you have questions open an issue:<br><a
                         href="https://github.com/infrawatchtower/infrawatchtower-server/issues">https://github.com/infrawatchtower/infrawatchtower-server/issues</a>
                 </p>
             </span>
@@ -790,6 +862,38 @@
             attachCopy(collectorCopy, collectorCode);
             renderSnippet(code, snippets.server);
             renderSnippet(collectorCode, snippets.collector);
+        })();
+    </script>
+    <dialog class="image-modal" id="dashboardModal" aria-label="Vergrößerte Dashboard-Vorschau">
+        <button class="image-modal-close" id="dashboardModalClose" type="button"
+            aria-label="Vergrößerte Vorschau schließen">&times;</button>
+        <img id="dashboardModalImage" src="images/dashboard.png"
+            alt="Vergrößerte Dashboard-Vorschau">
+    </dialog>
+    <script>
+        (function () {
+            const modal = document.getElementById('dashboardModal');
+            const closeButton = document.getElementById('dashboardModalClose');
+            const modalImage = document.getElementById('dashboardModalImage');
+
+            document.querySelectorAll('[data-image-preview]').forEach(function (trigger) {
+                trigger.addEventListener('click', function () {
+                    const image = trigger.querySelector('img');
+                    modalImage.src = image.currentSrc || image.src;
+                    modalImage.alt = 'Vergrößerte Ansicht: ' + image.alt;
+                    modal.showModal();
+                });
+            });
+
+            closeButton.addEventListener('click', function () {
+                modal.close();
+            });
+
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    modal.close();
+                }
+            });
         })();
     </script>
 </body>
